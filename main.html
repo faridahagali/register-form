@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+
+
+<title> Register Form</title>
+<link rel="stylesheet" href="style.css">
+<link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+
+</head>
+<!-- <body><video autoplay muted loop id="bgVideo">
+    <source src="background.mp4" type="video/mp4">
+  </video>
+   -->
+<img src="backgrong.png" >
+<div class="Register-page" >
+<form action="">
+    <p id="error" style="color: red;"></p>
+    <p id="success" style="color: green;"></p>
+
+    <h1>Sign Up </h1>
+    <div class="input-register">
+
+        <input type="text" id="name" placeholder="name" required>
+        <i class='bx bx-user' ></i></div>
+        
+<div class="email-register">
+        <input type="email"id="email" placeholder="Email" required>
+        <i class='bx bx-envelope'></i>
+    </div>
+        
+    <div class="password-register">
+
+        <input type="password"  id="password" placeholder="password" required>
+        <i class='bx bx-lock'></i>
+    </div>
+
+    <div class=" confirm-password">
+
+        <input type="password" id="confirmPassword" placeholder="confirm password" required>
+        <i class='bx bx-lock'></i>
+    </div>
+
+    <div class="remember-regester">
+
+     <label>   <input type="checkbox" >  save your info</label>
+    </div>    
+   <div class="sign-up">
+    <button  type="submit"  > Sign Up </button></div>
+    <div class="login"> <p>Do You Already Acount?<a href="#">Sign In</a></p>
+    </div>
+</form>
+
+
+</div>
+
+
+
+<script>
+
+    document.querySelector("form").addEventListener("submit", function(e) {
+        e.preventDefault(); // منع إرسال النموذج
+    
+        let name = document.getElementById("name").value.trim();
+        let email = document.getElementById("email").value.trim();
+        let password = document.getElementById("password").value;
+        let confirmPassword = document.getElementById("confirmPassword").value;
+    
+        let error = document.getElementById("error");
+        let success = document.getElementById("success");
+    
+        error.textContent = "";
+        success.textContent = "";
+        function showError(msg) {
+    error.textContent = msg;
+    error.style.display = "block";
+    success.style.display = "none";
+    error.classList.add("alert-show");
+}
+
+function showSuccess(msg) {
+    success.textContent = msg;
+    success.style.display = "block";
+    error.style.display = "none";
+    success.classList.add("alert-show");
+}
+        if (!name || !email || !password || !confirmPassword) {
+            showError( "❌ الرجاء ملء جميع الحقول");
+            return;
+        }
+    
+        let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+            showError("❌ البريد الإلكتروني غير صالح!");
+            return;
+        }
+    
+        if (password !== confirmPassword) {
+            showError("❌ كلمتا المرور غير متطابقتين!");
+            return;
+        }
+    
+        showSuccess("✔ تم التسجيل بنجاح!");
+    });
+    
+    </script>
+    
+
+</body>
+
+</html>
